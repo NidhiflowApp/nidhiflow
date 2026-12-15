@@ -1,0 +1,282 @@
+﻿/* Dashboard-only premium Add Expense modal */
+
+.mobile-expense-modal-wrapper .modal-overlay {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.mobile-expense-modal-wrapper .modal-card.add-expense-modal {
+  width: min(100%, 440px);
+  max-height: calc(100dvh - 32px);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(251,113,133,.2);
+  border-radius: 24px;
+  background: linear-gradient(155deg,#171b2e 0%,#0b1020 75%);
+  box-shadow: 0 25px 80px rgba(0,0,0,.55);
+}
+
+.mobile-expense-modal-wrapper .expense-modal-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 20px;
+  border-bottom: 1px solid rgba(251,113,133,.15);
+  background: linear-gradient(120deg,rgba(244,63,94,.09),transparent);
+}
+
+.mobile-expense-modal-wrapper .expense-header-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  color: #fb7185;
+  border: 1px solid rgba(251,113,133,.24);
+  border-radius: 15px;
+  background: rgba(244,63,94,.1);
+}
+
+.mobile-expense-modal-wrapper .expense-header-icon svg {
+  width: 23px;
+  height: 23px;
+}
+
+.mobile-expense-modal-wrapper .expense-header-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.mobile-expense-modal-wrapper .expense-header-copy h3 {
+  margin: 0;
+  color: #f8fafc;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.mobile-expense-modal-wrapper .expense-header-copy p {
+  margin: 4px 0 0;
+  color: #929bb2;
+  font-size: 12px;
+}
+
+.mobile-expense-modal-wrapper .expense-header-close {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  color: #aeb8cc;
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 12px;
+  background: rgba(255,255,255,.04);
+  cursor: pointer;
+}
+
+.mobile-expense-modal-wrapper .expense-header-close svg {
+  width: 18px;
+  height: 18px;
+}
+
+.mobile-expense-modal-wrapper .modal-body {
+  overflow-y: auto;
+  min-height: 0;
+  padding: 17px 19px;
+  gap: 14px;
+}
+
+.mobile-expense-modal-wrapper .field label {
+  color: #aeb8cc;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.mobile-expense-modal-wrapper .field input,
+.mobile-expense-modal-wrapper .field select,
+.mobile-expense-modal-wrapper .field textarea {
+  color: #f1f5f9;
+  background: rgba(255,255,255,.045);
+  border: 1px solid rgba(148,163,184,.17);
+  border-radius: 12px;
+}
+
+.mobile-expense-modal-wrapper .field input:focus,
+.mobile-expense-modal-wrapper .field select:focus,
+.mobile-expense-modal-wrapper .field textarea:focus {
+  outline: none;
+  border-color: rgba(251,113,133,.6);
+  box-shadow: 0 0 0 3px rgba(244,63,94,.09);
+}
+
+.mobile-expense-modal-wrapper .expense-date-control {
+  position: relative;
+  width: 100%;
+}
+
+.mobile-expense-modal-wrapper .expense-date-control input[type="date"] {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding-right: 44px;
+}
+
+.mobile-expense-modal-wrapper .expense-calendar-icon {
+  position: absolute;
+  right: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 19px;
+  height: 19px;
+  color: #fb7185;
+  pointer-events: none;
+}
+
+.mobile-expense-modal-wrapper .suggestion-box {
+  top: calc(100% + 5px);
+  width: 100%;
+  box-sizing: border-box;
+  background: linear-gradient(160deg,#171c30,#0b1020);
+  border: 1px solid rgba(251,113,133,.2);
+  border-radius: 12px;
+  box-shadow: 0 18px 40px rgba(0,0,0,.48);
+  max-height: 190px;
+  overflow-y: auto;
+  z-index: 10000;
+}
+
+.mobile-expense-modal-wrapper .suggestion-item {
+  padding: 11px 13px;
+  color: #e5e7eb;
+  font-size: 13px;
+}
+
+.mobile-expense-modal-wrapper .suggestion-item:hover,
+.mobile-expense-modal-wrapper .suggestion-item.active-item {
+  background: rgba(244,63,94,.15);
+  color: #fda4af;
+}
+
+.mobile-expense-modal-wrapper .modal-footer {
+  display: flex;
+  flex-shrink: 0;
+  gap: 11px;
+  padding: 12px 16px;
+  background: rgba(8,11,23,.78);
+  border-top: 1px solid rgba(251,113,133,.14);
+}
+
+.mobile-expense-modal-wrapper .modal-footer .btn {
+  flex: 1;
+  min-height: 45px;
+  border-radius: 13px;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.mobile-expense-modal-wrapper .modal-footer .btn.ghost {
+  color: #cbd2e5;
+  background: linear-gradient(145deg,#1b2135,#151a2b);
+  border: 1px solid rgba(148,163,184,.16);
+}
+
+.mobile-expense-modal-wrapper .modal-footer .btn.primary {
+  color: #fff;
+  background: linear-gradient(120deg,#fb7185,#f43f5e 52%,#be123c);
+  border: 1px solid rgba(255,228,230,.25);
+  box-shadow: 0 7px 20px rgba(190,18,60,.25);
+}
+
+@media (max-width: 420px) {
+  .mobile-expense-modal-wrapper .modal-card.add-expense-modal {
+    max-width: 100%;
+    max-height: calc(100dvh - 26px);
+    border-radius: 21px;
+  }
+
+  .mobile-expense-modal-wrapper .modal-body {
+    padding: 13px 14px;
+    gap: 11px;
+  }
+
+  .mobile-expense-modal-wrapper .expense-modal-header {
+    padding: 14px 15px;
+  }
+
+  .mobile-expense-modal-wrapper .modal-footer {
+    padding: 10px 13px;
+  }
+}
+
+/* Header and calendar refinements */
+.mobile-expense-modal-wrapper .expense-modal-header {
+  border-bottom: none !important;
+  padding: 16px 19px 13px !important;
+  min-height: 88px;
+  box-sizing: border-box;
+}
+
+.mobile-expense-modal-wrapper .expense-header-copy h3 {
+  line-height: 1.25;
+}
+
+.mobile-expense-modal-wrapper .expense-header-copy p {
+  line-height: 1.4;
+}
+
+.mobile-expense-modal-wrapper .expense-date-control input[type="date"] {
+  position: relative;
+  padding-right: 44px !important;
+}
+
+.mobile-expense-modal-wrapper .expense-date-control input[type="date"]::-webkit-calendar-picker-indicator {
+  opacity: 0 !important;
+  width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.mobile-expense-modal-wrapper .modal-card.add-expense-modal {
+  width: min(100%, 420px);
+}
+
+@media (max-width: 420px) {
+  .mobile-expense-modal-wrapper .modal-card.add-expense-modal {
+    width: calc(100% - 24px);
+    max-width: 420px;
+  }
+
+  .mobile-expense-modal-wrapper .expense-modal-header {
+    padding: 14px 15px 12px !important;
+  }
+}
+
+/* Android Chrome: remove duplicate native date icon */
+.mobile-expense-modal-wrapper
+.expense-date-control input[type="date"] {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  background-image: none !important;
+}
+
+.mobile-expense-modal-wrapper
+.expense-date-control input[type="date"]::-webkit-calendar-picker-indicator {
+  display: none !important;
+  -webkit-appearance: none !important;
+  opacity: 0 !important;
+  width: 0 !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.mobile-expense-modal-wrapper
+.expense-date-control input[type="date"]::-webkit-inner-spin-button {
+  display: none !important;
+}
+
+.mobile-expense-modal-wrapper
+.expense-date-control input[type="date"]::-webkit-clear-button {
+  display: none !important;
+}

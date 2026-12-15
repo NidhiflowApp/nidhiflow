@@ -80,3 +80,110 @@
   font-weight: 600;
   border-left: 4px solid #00ffcc;
 }
+
+/* NidhiFlow Premium Payment Mode Selector */
+.add-expense-modal .nf-payment-select {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.add-expense-modal .nf-payment-trigger {
+  width: 100%;
+  min-height: 50px;
+  height: 50px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 12px 0 16px;
+  border: 1px solid rgba(167,139,250,.38);
+  border-radius: 15px;
+  background: linear-gradient(135deg,#211b35,#151729);
+  color: #f5f1ff;
+  font: inherit;
+  text-align: left;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.04),
+              0 4px 14px rgba(0,0,0,.16);
+}
+
+.add-expense-modal .nf-payment-trigger-value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.add-expense-modal .nf-payment-chevron {
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  background: rgba(139,92,246,.14);
+  color: #c4a7ff;
+  transition: transform 160ms ease;
+}
+
+.add-expense-modal .nf-payment-chevron.is-open {
+  transform: rotate(180deg);
+}
+
+.add-expense-modal .nf-payment-options {
+  position: absolute;
+  z-index: 1000;
+  left: 0;
+  right: 0;
+  top: calc(100% + 8px);
+  max-height: 260px;
+  overflow-y: auto;
+  padding: 7px;
+  border: 1px solid rgba(167,139,250,.3);
+  border-radius: 16px;
+  background: linear-gradient(160deg,#211b35,#111424);
+  box-shadow: 0 16px 38px rgba(0,0,0,.42);
+}
+
+.add-expense-modal .nf-payment-option {
+  width: 100%;
+  min-height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: #e9e4f7;
+  font: inherit;
+  text-align: left;
+}
+
+.add-expense-modal .nf-payment-option + .nf-payment-option {
+  margin-top: 3px;
+}
+
+.add-expense-modal .nf-payment-option.is-selected {
+  border-color: rgba(167,139,250,.22);
+  background: rgba(139,92,246,.16);
+  color: #d7c2ff;
+}
+
+.add-expense-modal .nf-payment-check {
+  width: 22px;
+  flex: 0 0 22px;
+  color: #c4a7ff;
+  text-align: center;
+  font-weight: 700;
+}
+
+.add-expense-modal .nf-payment-trigger:focus-visible,
+.add-expense-modal .nf-payment-option:focus-visible {
+  outline: 2px solid rgba(167,139,250,.8);
+  outline-offset: 2px;
+}

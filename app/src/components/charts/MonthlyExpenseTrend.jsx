@@ -65,8 +65,8 @@ if (slope > threshold) {
       borderColor: "#6366f1",
       backgroundColor: "rgba(99,102,241,0.2)",
       tension: 0.4,
-      pointRadius: 5,
-      hoverRadius: 6,
+      pointRadius: 3,
+      hoverRadius: 5,
       pointBackgroundColor: "#6366f1"
     },
     {
@@ -86,8 +86,8 @@ if (slope > threshold) {
   maintainAspectRatio: false,
   layout: {
   padding: {
-    left: 20,
-    right: 20,
+    left: 8,
+    right: 8,
     top: 10,
     bottom: 10
   }
@@ -108,11 +108,7 @@ if (slope > threshold) {
   }
 },
   scales: {
-    x: {
-  offset: true,
-  ticks: {
-    color: "#ffffff"
-  },
+    x: { offset: true, ticks: { color: "#ffffff", autoSkip: false, maxRotation: 0, minRotation: 0, font: { size: 10 }, padding: 4 },
   grid: {
     color: "rgba(255,255,255,0.05)"
   }
@@ -121,7 +117,7 @@ if (slope > threshold) {
       ticks: {
         color: "#ffffff",
         callback: function(value) {
-          return "₹ " + value.toLocaleString();
+          return value >= 1000 ? `₹${Math.round(value / 1000)}k` : `₹${value}`;
         }
       }
     }

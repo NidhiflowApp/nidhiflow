@@ -56,6 +56,7 @@ export const expenseMaster = [
   { label: "Vehicle Insurance", category: "Transport", nature: "fixed" },
   { label: "Bike Repair", category: "Transport", nature: "emergency" },
   { label: "Car Wash", category: "Transport", nature: "variable" },
+  { label: "Car Repair", category: "Transport", nature: "emergency" },
 
   /* ===== BILLS ===== */
   { label: "Electricity Bill", category: "Bills", nature: "variable" },
@@ -64,12 +65,14 @@ export const expenseMaster = [
   { label: "Mobile Recharge", category: "Bills", nature: "variable" },
   { label: "Internet Bill", category: "Bills", nature: "fixed" },
   { label: "DTH Recharge", category: "Bills", nature: "fixed" },
-  { label: "Home Loan", category: "Loan/EMI", nature: "fixed" },
-  { label: "Car Loan", category: "Loan/EMI", nature: "fixed" },
   { label: "Credit Card Bill", category: "Bills", nature: "variable" },
   { label: "Gas Cylinder", category: "Bills", nature: "variable" },
   { label: "House Maintenance", category: "Bills", nature: "variable" },
   { label: "Garbage Collection", category: "Bills", nature: "variable" },
+
+  /* ===== LOAN / EMI ===== */
+  { label: "Home Loan", category: "Loan/EMI", nature: "fixed" },
+  { label: "Car Loan", category: "Loan/EMI", nature: "fixed" },
 
   /* ===== RENT ===== */
   { label: "House Rent", category: "Fixed Expense", nature: "fixed" },
@@ -102,6 +105,9 @@ export const expenseMaster = [
   { label: "Home Decor", category: "Shopping", nature: "variable" },
   { label: "Furniture", category: "Shopping", nature: "variable" },
   { label: "Electronics", category: "Shopping", nature: "variable" },
+  { label: "Vessels", category: "Shopping", nature: "variable" },
+  { label: "Lunch Bag", category: "Shopping", nature: "variable" },
+  { label: "Household Items", category: "Shopping", nature: "variable" },
 
   /* ===== PERSONAL CARE ===== */
   { label: "Hair Cut", category: "Personal Care", nature: "variable" },
@@ -154,8 +160,4 @@ export const expenseMaster = [
   { label: "Marriage Gift", category: "Others", nature: "variable" },
   { label: "Festival Expenses", category: "Others", nature: "variable" },
   { label: "Charity", category: "Others", nature: "variable" },
-  { label: "Vessels", category: "Home Appliance", nature: "variable" },
-  { label: "Lunch Bag", category: "Home Appliance", nature: "variable" },
-  { label: "Car Repair", category: "Transport", nature: "emergency" },
-  { label: "Household Items", category: "Home Appliance", nature: "variable" },
 ];

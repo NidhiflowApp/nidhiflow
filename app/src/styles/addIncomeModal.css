@@ -374,3 +374,50 @@
   background: linear-gradient(135deg, #22c55e, #16a34a);
   color: #ffffff;
 }
+
+/* Income-only Received By picker sizing */
+.income-received-by-picker {
+  width: 100%;
+  min-width: 0;
+}
+
+.income-received-by-picker .person-picker-trigger {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.income-received-by-picker .person-picker-trigger > span:first-child {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.income-received-by-picker .person-picker-chevron {
+  flex: 0 0 auto;
+}
+
+/* Income Received By + Payment Mode responsive stacking */
+@media (max-width: 1300px) {
+  .income-received-payment-row {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100%;
+    gap: 16px;
+  }
+
+  .income-received-payment-row > .field {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .income-received-payment-row .person-picker-trigger,
+  .income-received-payment-row .income-payment-mode > button {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}

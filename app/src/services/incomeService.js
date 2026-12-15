@@ -1,23 +1,12 @@
-import axios from "axios";
+import apiClient from "./apiClient";
 
 
-const API = "https://nidhiflow-backend.onrender.com/api";
 
 /* ===========================
    ADD INCOME (POST)
 =========================== */
 export const addIncome = async (incomeData) => {
-  const token = localStorage.getItem("token");
-
-  const res = await axios.post(
-    `${API}/income`,
-    incomeData,
-    {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    }
-  );
+  const res = await apiClient.post("/income", incomeData);
 
   return res.data;
 };
@@ -26,17 +15,7 @@ export const addIncome = async (incomeData) => {
    UPDATE INCOME (PUT)
 =========================== */
 export const updateIncome = async (id, incomeData) => {
-  const token = localStorage.getItem("token");
-
-  const res = await axios.put(
-    `${API}/income/${id}`,
-    incomeData,
-    {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    }
-  );
+  const res = await apiClient.put(`/income/${id}`, incomeData);
 
   return res.data;
 };
@@ -45,16 +24,7 @@ export const updateIncome = async (id, incomeData) => {
    DELETE INCOME (DELETE)
 =========================== */
 export const deleteIncome = async (id) => {
-  const token = localStorage.getItem("token");
-
-  const res = await axios.delete(
-    `${API}/income/${id}`,
-    {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    }
-  );
+  const res = await apiClient.delete(`/income/${id}`);
 
   return res.data;
 };

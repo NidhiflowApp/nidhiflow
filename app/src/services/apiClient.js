@@ -1,10 +1,19 @@
 import axios from "axios";
 import authService from "./authService";
 
+const hostname = window.location.hostname;
+const isLocalNetwork =
+  hostname === "localhost" ||
+  hostname === "127.0.0.1" ||
+  /^192\.168\./.test(hostname) ||
+  /^10\./.test(hostname) ||
+  /^172\.(1[6-9]|2[0-9]|3[0-1])\./.test(hostname);
+
 const baseURL =
-  window.location.hostname === "localhost"
-    ? "http://localhost:5000/api"
-    : "https://nidhiflow-backend.onrender.com/api";
+  process.env.REACT_APP_API_URL ||
+  (isLocalNetwork
+    ? `${window.location.protocol}//${hostname}:5000/api`
+    : "https://nidhiflow-backend.onrender.com/api");
 
 const apiClient = axios.create({
   baseURL,

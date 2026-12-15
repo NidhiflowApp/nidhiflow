@@ -1,0 +1,1108 @@
+﻿
+/* ===== Reference-inspired NidhiFlow redesign ===== */
+.nf-dashboard { padding:18px 14px calc(108px + env(safe-area-inset-bottom)); background:radial-gradient(ellipse at 82% 0%,rgba(125,72,230,.20),transparent 38%),#080b18; }
+.nf-header { align-items:center; }
+.nf-header h1 { font-size:clamp(26px,7vw,32px); }
+.nf-month-switch { margin:14px 0 12px; }
+.nf-balance-card { min-height:158px; border-radius:24px; background:radial-gradient(circle at 82% 18%,rgba(145,78,255,.28),transparent 38%),linear-gradient(130deg,#21153d,#14172e 62%,#102c3b); }
+.nf-balance-ring { width:100px;height:100px;flex-basis:100px;padding:5px;background:conic-gradient(#37dc91 0deg,#9b58ff 190deg,#53c9ed 275deg,#37dc91 360deg); }
+.nf-ring-inner { background:#15142b; }
+.nf-ring-inner strong { font-size:25px; }
+.nf-reference-metrics { grid-template-columns:repeat(3,minmax(0,1fr));gap:8px; }
+.nf-reference-metrics .nf-money-tile { padding:12px 9px;border-radius:16px;background:linear-gradient(150deg,#17132b,#111526); }
+.nf-reference-metrics .nf-money-tile strong { font-size:clamp(12px,3.6vw,17px); }
+.nf-reference-quick-actions { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:15px 0 2px; }
+.nf-reference-quick-actions button { min-width:0;min-height:88px;padding:10px 4px;border-radius:17px;border:1px solid #3a2d58;background:linear-gradient(145deg,#24173c,#17162c);color:#eee9ff;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px; }
+.nf-reference-quick-actions button>span { font-size:22px;line-height:1.2;margin-bottom:3px; }
+.nf-reference-quick-actions strong,.nf-reference-quick-actions small { font-size:11px;line-height:1.25; }
+.nf-quick-expense>span { color:#c77aff; }.nf-quick-income>span {color:#42e29c}.nf-quick-reports>span{color:#55c9ff}.nf-quick-goals>span{color:#ffbf69}
+.nf-section { margin-top:20px; }
+.nf-section-heading { margin-bottom:9px; }
+.nf-target-card { padding:13px;border-radius:17px; }
+.nf-target-card p { font-size:10px;margin-top:8px; }
+.nf-reference-category-card { padding:15px;display:grid;grid-template-columns:minmax(112px,42%) 1fr;align-items:center;gap:14px;background:linear-gradient(145deg,#17132b,#101525); }
+.nf-category-donut { width:100%;max-width:164px;aspect-ratio:1;border-radius:50%;padding:18px;display:grid;place-items:center;margin:auto; }
+.nf-category-donut>div { width:100%;height:100%;border-radius:50%;background:#15142a;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center; }
+.nf-category-donut strong {font-size:clamp(13px,3.6vw,18px);color:#f5f1ff}
+.nf-category-donut small {font-size:10px;color:#9da5bf}
+.nf-category-legend {min-width:0}
+.nf-category-legend .nf-category-row {padding:9px 0;gap:8px}
+.nf-category-legend .nf-category-main {flex:1}
+.nf-category-legend .nf-category-label {display:flex;flex-direction:column;gap:3px;font-size:10px}
+.nf-category-legend .nf-category-label strong {font-size:11px}
+.nf-category-legend .nf-category-track {display:none}
+.nf-category-legend .nf-category-share {display:none}
+.nf-category-legend .nf-category-dot {width:8px;height:8px;flex-basis:8px}
+.nf-transaction-panel {padding:7px;background:#111526}
+.nf-transactions-section {scroll-margin-bottom:100px}
+.nf-reference-nav {
+  grid-template-columns: repeat(2, minmax(100px, 140px));
+  justify-content: center;
+  justify-items: center;
+  align-items: center;
+  gap: 24px;
+  padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+  background: rgba(12,10,25,.96);
+  border-top: 1px solid #382752;
+}
+.nf-reference-nav button {min-height:43px;gap:3px}
+.nf-reference-nav button span {font-size:19px}
+.nf-reference-nav button small {font-size:9px}
+.nf-reference-nav .nf-nav-add {width:54px;height:54px;min-height:54px;border-radius:50%;justify-self:center;margin-top:-19px;background:linear-gradient(145deg,#bd65ff,#7629ec);color:white;box-shadow:0 8px 25px #8b38ff55;border:1px solid #d7a2ff}
+.nf-reference-nav .nf-nav-add span {font-size:32px;line-height:1}
+@media(max-width:380px){
+ .nf-dashboard{padding-left:11px;padding-right:11px}
+ .nf-reference-category-card{grid-template-columns:112px minmax(0,1fr);gap:10px;padding:11px}
+ .nf-category-donut{padding:13px}
+ .nf-reference-quick-actions button{min-height:80px}
+}
+@media(min-width:600px){.nf-reference-category-card{grid-template-columns:164px 1fr}}
+
+
+/* Consolidated NidhiFlow 30/70 equal-height overview */
+.nf-horizontal-overview {
+  display: grid !important;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 7fr) !important;
+  gap: 8px !important;
+  align-items: stretch !important;
+  width: 100%;
+}
+
+.nf-horizontal-overview > .nf-section {
+  display: flex !important;
+  flex-direction: column !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  height: auto !important;
+  margin-top: 0 !important;
+  align-self: stretch !important;
+}
+
+.nf-horizontal-overview .nf-section-heading {
+  min-height: 42px;
+  margin-bottom: 8px;
+  align-items: flex-start;
+}
+
+.nf-horizontal-overview .nf-section-heading h2 {
+  font-size: 12px !important;
+  line-height: 1.2;
+}
+
+.nf-horizontal-overview .nf-eyebrow {
+  font-size: 7px !important;
+  letter-spacing: .7px !important;
+}
+
+.nf-horizontal-overview .nf-muted {
+  font-size: 8px !important;
+}
+
+/* Both card surfaces stretch equally beneath their headings */
+.nf-horizontal-overview .nf-balance-card,
+.nf-horizontal-overview .nf-reference-category-card {
+  flex: 1 1 0 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  box-sizing: border-box !important;
+  align-self: stretch !important;
+  border-radius: 20px;
+}
+
+/* Compact Net Balance column */
+.nf-horizontal-overview .nf-balance-card {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  align-items: flex-start !important;
+  gap: 12px !important;
+  padding: 12px 8px !important;
+  overflow: hidden;
+}
+
+.nf-horizontal-overview .nf-balance-content {
+  width: 100%;
+  min-width: 0;
+}
+
+.nf-horizontal-overview .nf-card-caption {
+  font-size: 7px !important;
+  letter-spacing: .35px !important;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.nf-horizontal-overview .nf-balance-content h2 {
+  font-size: 15px !important;
+  line-height: 1.2 !important;
+  letter-spacing: -.4px !important;
+  margin: 8px 0 !important;
+  overflow-wrap: anywhere;
+}
+
+.nf-horizontal-overview .nf-balance-foot {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px !important;
+  font-size: 7px !important;
+  line-height: 1.3 !important;
+  overflow-wrap: anywhere;
+}
+
+.nf-horizontal-overview .nf-balance-ring {
+  display: none !important;
+}
+
+/* Spending panel: donut on left, legend on right */
+.nf-horizontal-overview .nf-reference-category-card {
+  display: grid !important;
+  grid-template-columns: minmax(0, 38%) minmax(0, 1fr) !important;
+  align-items: center !important;
+  align-content: center !important;
+  gap: 8px !important;
+  padding: 10px 8px !important;
+  min-width: 0 !important;
+  overflow: hidden;
+}
+
+.nf-horizontal-overview .nf-category-donut {
+  width: 88% !important;
+  max-width: 82px !important;
+  min-width: 0 !important;
+  aspect-ratio: 1 / 1 !important;
+  height: auto !important;
+  border-radius: 50% !important;
+  margin: 0 auto !important;
+  align-self: center !important;
+
+  padding: 0 !important;}
+
+.nf-horizontal-overview .nf-category-donut > div {
+  width: 72% !important;
+  height: 72% !important;
+  aspect-ratio: 1 / 1 !important;
+  border-radius: 50% !important;
+}
+
+.nf-horizontal-overview .nf-category-donut > div strong {
+  font-size: 13px !important;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.nf-horizontal-overview .nf-category-donut > div small {
+  font-size: 9px !important;
+  line-height: 1.15;
+}
+
+.nf-horizontal-overview .nf-category-legend {
+  width: 100% !important;
+  min-width: 0 !important;
+  align-self: center !important;
+  margin: 0 !important;
+  gap: 0 !important;
+}
+
+.nf-horizontal-overview .nf-category-row {
+  display: flex;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  gap: 4px !important;
+  padding: 4px 0 !important;
+  margin: 0 !important;
+}
+
+.nf-horizontal-overview .nf-category-dot {
+  flex: 0 0 7px;
+  width: 7px;
+  height: 7px;
+}
+
+.nf-horizontal-overview .nf-category-main {
+  min-width: 0 !important;
+}
+
+.nf-horizontal-overview .nf-category-label {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 6px !important;
+  min-width: 0;
+  font-size: 8px !important;
+  line-height: 1.2 !important;
+}
+
+.nf-horizontal-overview .nf-category-label strong {
+  display: inline-block !important;
+  flex-shrink: 0;
+  margin-top: 0 !important;
+  font-size: 9px !important;
+  line-height: 1.2 !important;
+  white-space: nowrap;
+}
+
+.nf-horizontal-overview .nf-category-share,
+.nf-horizontal-overview .nf-category-track {
+  display: none !important;
+}
+
+@media (max-width: 600px) {
+  .nf-horizontal-overview {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 7fr) !important;
+  }
+}
+
+@media (min-width: 601px) {
+  .nf-horizontal-overview .nf-category-donut {
+    max-width: 150px !important;
+  
+  padding: 0 !important;}
+
+  .nf-horizontal-overview .nf-reference-category-card {
+    grid-template-columns: minmax(0, 40%) minmax(0, 1fr) !important;
+  }
+}
+
+.nf-horizontal-overview > * {
+  min-width: 0 !important;
+  height: 100% !important;
+  align-self: stretch !important;
+}
+
+.nf-horizontal-overview .nf-balance-card {
+  height: 100% !important;
+  min-height: 0 !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-self: stretch !important;
+}
+
+.nf-horizontal-overview .nf-reference-category-card {
+  height: 100% !important;
+  min-height: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.nf-horizontal-overview .nf-balance-content {
+  width: 100%;
+  align-self: flex-start;
+}
+
+@media (max-width: 600px) {
+  .nf-horizontal-overview {
+    grid-template-columns: minmax(0, 30%) minmax(0, 70%) !important;
+    align-items: stretch !important;
+  }
+
+  .nf-horizontal-overview .nf-balance-card,
+  .nf-horizontal-overview .nf-reference-category-card {
+    height: 100% !important;
+  }
+}
+
+
+/* Legend-only scrolling; overview card and donut sizing untouched */
+.nf-horizontal-overview .nf-category-legend {
+  min-height: 0 !important;
+  max-height: 100% !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+/* Category donut interaction refinement */
+.nf-horizontal-overview .nf-category-donut > div {
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 0;
+}
+
+.nf-horizontal-overview .nf-category-donut > div strong {
+  max-width: 100%;
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+  text-align: center;
+  transition: font-size 140ms ease;
+}
+
+.nf-horizontal-overview .nf-category-donut > div small {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.nf-horizontal-overview .nf-category-row {
+  border-radius: 7px;
+  transition: background-color 140ms ease, opacity 140ms ease;
+}
+
+.nf-horizontal-overview .nf-category-row:focus-visible {
+  outline: 1px solid #a35cff;
+  outline-offset: 2px;
+}
+
+.nf-horizontal-overview .nf-category-row[aria-pressed="true"] {
+  background: rgba(163, 92, 255, 0.14) !important;
+  box-shadow: inset 2px 0 #a35cff;
+}
+
+.nf-horizontal-overview .nf-category-row[aria-pressed="true"] .nf-category-label {
+  color: #ffffff;
+}
+
+.nf-horizontal-overview .nf-category-row[aria-pressed="true"] .nf-category-label strong {
+  color: #c69aff;
+}
+
+/* Donut center geometry correction */
+.nf-horizontal-overview .nf-category-donut > div {
+  position: absolute !important;
+  inset: 24% !important;
+  width: auto !important;
+  height: auto !important;
+  box-sizing: border-box !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  border-radius: 50% !important;
+  overflow: hidden !important;
+}
+
+.nf-horizontal-overview .nf-category-donut > svg {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+}
+/* Donut amount single-line correction */
+.nf-horizontal-overview .nf-category-donut > div strong {
+  white-space: nowrap !important;
+  overflow-wrap: normal !important;
+  word-break: keep-all !important;
+  flex-shrink: 0 !important;
+  font-size: 8px !important;
+  line-height: 1.1 !important;
+  max-width: 100% !important;
+}
+
+.nf-horizontal-overview .nf-category-donut > div small {
+  white-space: nowrap !important;
+  overflow-wrap: normal !important;
+  word-break: keep-all !important;
+}
+/* Compact month selector and dashboard icon actions */
+.nf-month-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  position: relative;
+}
+.nf-month-picker-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+}
+.nf-current-month {
+  font-weight: 700;
+  white-space: nowrap;
+}
+.nf-month-action-icons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.nf-icon-action {
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(160,130,255,.28);
+  border-radius: 12px;
+  background: rgba(120,85,220,.12);
+  color: inherit;
+  cursor: pointer;
+}
+.nf-icon-action svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.nf-month-dropdown {
+  position: absolute;
+  z-index: 50;
+  top: calc(100% + 8px);
+  left: 0;
+  min-width: 175px;
+  padding: 6px;
+  border: 1px solid rgba(160,130,255,.3);
+  border-radius: 14px;
+  background: #211936;
+  box-shadow: 0 12px 28px rgba(0,0,0,.35);
+}
+.nf-month-dropdown button {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 9px;
+  text-align: left;
+  color: inherit;
+  background: transparent;
+}
+.nf-month-dropdown button.active,
+.nf-month-dropdown button:hover {
+  background: rgba(145,105,255,.22);
+}
+
+/* NidhiFlow branded header avatar */
+.nf-header .nf-avatar {
+  overflow: hidden;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nf-header .nf-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+/* Header branding: logo left, profile right */
+.nf-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.nf-header .nf-brand-logo {
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+  flex-shrink: 0;
+  order: -1;
+}
+
+.nf-header .nf-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #352451, #171329);
+  border: 1px solid #70539b;
+  color: #cbb2ff;
+}
+
+.nf-header .nf-profile-icon {
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* NidhiFlow compact quote header */
+.nf-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.nf-header .nf-brand-logo {
+  width: 46px;
+  height: 46px;
+  flex: 0 0 46px;
+  object-fit: contain;
+}
+
+.nf-header .nf-header-quote {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  text-align: center;
+  color: #e8defb;
+  font-size: clamp(9px, 2.7vw, 12px);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.nf-header .nf-avatar {
+  width: 46px;
+  height: 46px;
+  min-width: 46px;
+  flex: 0 0 46px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #e5d4ff;
+  background: linear-gradient(145deg, #352451, #171329);
+  border: 1px solid #70539b;
+}
+/* Match profile avatar shape with app logo */
+.nf-header .nf-avatar {
+  border-radius: 14px !important;
+}
+/* NidhiFlow initials styling */
+.nf-header .nf-avatar {
+  border-radius: 14px !important;
+  font-size: 0;
+}
+
+.nf-header .nf-avatar .nf-initial-first {
+  color: #FFFFFF;
+}
+
+.nf-header .nf-avatar .nf-initial-second {
+  color: #FF6BCB;
+}
+/* Fix visibility and color of NidhiFlow profile initials */
+.nf-header .nf-avatar {
+  font-size: 14px !important;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.nf-header .nf-avatar .nf-initial-first,
+.nf-header .nf-avatar .nf-initial-second {
+  display: inline-block;
+  font-size: 14px !important;
+  line-height: 1;
+}
+
+.nf-header .nf-avatar .nf-initial-first {
+  color: #FFFFFF !important;
+}
+
+.nf-header .nf-avatar .nf-initial-second {
+  color: #FF6BCB !important;
+}
+/* NidhiFlow compact premium monthly summary */
+.nf-monthly-summary {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 14px 0 18px;
+  padding: 18px 20px;
+  border: 1px solid rgba(164, 128, 224, 0.22);
+  border-radius: 24px;
+  background: linear-gradient(120deg, #141526 0%, #111322 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.025);
+}
+
+.nf-summary-title {
+  color: #9294aa;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.045em;
+  margin-bottom: 18px;
+}
+
+.nf-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.nf-summary-item {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.nf-summary-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #a3a5ba;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.nf-summary-label svg {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nf-summary-item strong {
+  font-size: clamp(13px, 3.5vw, 17px);
+  font-weight: 750;
+  line-height: 1.25;
+  white-space: nowrap;
+  letter-spacing: -0.025em;
+}
+
+.nf-summary-item.income .nf-summary-label svg,
+.nf-summary-item.income strong {
+  color: #55d6ae;
+}
+
+.nf-summary-item.expense .nf-summary-label svg,
+.nf-summary-item.expense strong {
+  color: #ff7fAD;
+}
+
+.nf-summary-item.investment .nf-summary-label svg,
+.nf-summary-item.investment strong {
+  color: #b49aff;
+}
+
+@media (max-width: 390px) {
+  .nf-monthly-summary {
+    padding: 16px 14px;
+    border-radius: 20px;
+  }
+
+  .nf-summary-grid {
+    gap: 6px;
+  }
+
+  .nf-summary-label {
+    gap: 5px;
+    font-size: 11px;
+  }
+
+  .nf-summary-label svg {
+    width: 13px;
+    height: 13px;
+    flex-basis: 13px;
+  }
+
+  .nf-summary-item strong {
+    font-size: 13px;
+  }
+}
+/* Monthly summary: align amounts directly beneath label text */
+.nf-monthly-summary {
+  padding-top: 15px;
+  padding-bottom: 15px;
+}
+
+.nf-summary-title {
+  margin-bottom: 15px;
+}
+
+.nf-summary-item {
+  gap: 14px;
+}
+
+.nf-summary-item strong {
+  padding-left: 22px;
+}
+
+@media (max-width: 390px) {
+  .nf-summary-item strong {
+    padding-left: 18px;
+  }
+}
+
+/* Monthly summary: align amounts directly beneath label text */
+.nf-monthly-summary {
+  padding-top: 15px;
+  padding-bottom: 15px;
+}
+
+.nf-summary-title {
+  margin-bottom: 15px;
+}
+
+.nf-summary-item {
+  gap: 14px;
+}
+
+.nf-summary-item strong {
+  padding-left: 22px;
+}
+
+@media (max-width: 390px) {
+  .nf-summary-item strong {
+    padding-left: 18px;
+  }
+}
+
+/* Nested premium mini-cards inside Monthly Summary */
+.nf-monthly-summary {
+  padding: 16px;
+}
+
+.nf-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.nf-summary-mini-card {
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 94px;
+  padding: 12px 5px;
+  border-radius: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  text-align: center;
+  border: 1px solid transparent;
+}
+
+.nf-summary-mini-card .nf-summary-label {
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  min-height: auto;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.nf-summary-mini-card .nf-summary-label svg {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
+}
+
+.nf-summary-mini-card strong {
+  align-self: center;
+  text-align: center;
+  padding: 0 !important;
+  margin: 0;
+  font-size: clamp(12px, 3.4vw, 16px);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.nf-summary-mini-card.income {
+  background: rgba(48, 139, 112, 0.10);
+  border-color: rgba(85, 214, 174, 0.22);
+}
+
+.nf-summary-mini-card.expense {
+  background: rgba(191, 74, 119, 0.10);
+  border-color: rgba(255, 127, 173, 0.22);
+}
+
+.nf-summary-mini-card.investment {
+  background: rgba(132, 98, 201, 0.12);
+  border-color: rgba(180, 154, 255, 0.24);
+}
+
+@media (max-width: 390px) {
+  .nf-summary-grid {
+    gap: 7px;
+  }
+
+  .nf-summary-mini-card {
+    min-height: 88px;
+    padding: 10px 3px;
+    border-radius: 13px;
+    gap: 11px;
+  }
+
+  .nf-summary-mini-card .nf-summary-label {
+    font-size: 10px;
+    gap: 4px;
+  }
+
+  .nf-summary-mini-card .nf-summary-label svg {
+    width: 12px;
+    height: 12px;
+    flex-basis: 12px;
+  }
+
+  .nf-summary-mini-card strong {
+    font-size: 12px;
+  }
+}/* NidhiFlow Monthly Summary compact spacing */
+.nf-monthly-summary {
+  padding: 12px !important;
+  margin-top: 12px !important;
+  margin-bottom: 14px !important;
+}
+
+.nf-summary-title {
+  margin-bottom: 10px !important;
+}
+
+.nf-summary-grid {
+  gap: 8px !important;
+}
+
+.nf-summary-mini-card {
+  min-height: 78px !important;
+  padding: 9px 5px !important;
+  gap: 8px !important;
+}
+
+@media (max-width: 390px) {
+  .nf-monthly-summary {
+    padding: 10px !important;
+  }
+
+  .nf-summary-grid {
+    gap: 6px !important;
+  }
+
+  .nf-summary-mini-card {
+    min-height: 74px !important;
+    padding: 8px 3px !important;
+  }
+}
+
+
+/* NidhiFlow six-month expense trend */
+.nf-expense-trend-card {
+  margin: 18px 0;
+  padding: 18px 16px 12px;
+  border: 1px solid rgba(169, 128, 255, 0.16);
+  border-radius: 20px;
+  background: linear-gradient(145deg, rgba(31, 25, 52, 0.96), rgba(19, 17, 35, 0.98));
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.14);
+  min-width: 0;
+}
+
+.nf-expense-trend-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.nf-expense-trend-heading h2 {
+  margin: 4px 0 0;
+  color: #f4efff;
+  font-size: 17px;
+  font-weight: 650;
+}
+
+.nf-expense-trend-period {
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: rgba(157, 111, 255, 0.12);
+  color: #c5aaff;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.nf-expense-trend-chart {
+  position: relative;
+  width: 100%;
+  height: 190px;
+  min-width: 0;
+}
+
+.nf-expense-trend-chart .chart-container {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 180px;
+  min-height: 190px;
+  flex: none;
+}
+
+.nf-expense-trend-chart canvas {
+  display: block;
+  width: 100% !important;
+  height: 180px !important;
+}
+
+.nf-expense-trend-chart canvas {
+  max-width: 100%;
+}
+
+@media (max-width: 420px) {
+  .nf-expense-trend-card {
+    padding: 14px 10px 10px;
+    border-radius: 17px;
+  }
+
+  .nf-expense-trend-chart {
+    height: 190px;
+  }
+}
+
+
+/* Mobile Monthly Summary: compact height */
+@media (max-width: 420px) {
+  .nf-monthly-summary {
+    padding: 8px !important;
+    margin-top: 10px !important;
+    margin-bottom: 10px !important;
+  }
+
+  .nf-summary-title {
+    margin-bottom: 7px !important;
+  }
+
+  .nf-summary-grid {
+    gap: 6px !important;
+  }
+
+  .nf-summary-mini-card {
+    min-height: 60px !important;
+    padding: 6px 3px !important;
+    gap: 5px !important;
+  }
+
+  .nf-summary-mini-card strong {
+    font-size: 11px !important;
+  }
+}
+
+/* Expense trend header: single-line mobile layout */
+.nf-expense-trend-heading-inline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+
+.nf-expense-trend-heading-inline .nf-eyebrow {
+  white-space: nowrap;
+  font-size: 8px;
+  letter-spacing: 0.7px;
+  font-weight: 600;
+}
+
+.nf-expense-trend-heading-inline h2 {
+  margin: 0;
+  white-space: nowrap;
+  font-size: 12px !important;
+  line-height: 1.2 !important;
+  font-weight: 600;
+}
+
+.nf-expense-trend-heading-inline .nf-expense-trend-period {
+  margin-left: auto;
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-size: 10px;
+}
+
+ /* Corrected selector: match actual JSX class */
+.nf-expense-trend-heading h2 {
+  font-size: 12px !important;
+  line-height: 1.2 !important;
+  font-weight: 600 !important;
+}
+ /* Align Monthly Summary and Spending History section labels */
+.nf-monthly-summary > h2,
+.nf-expense-trend-heading .nf-eyebrow {
+  font-size: 7px !important;
+  letter-spacing: 0.7px !important;
+}
+
+ /* Match Monthly Summary label typography with Overview */
+.nf-monthly-summary .nf-summary-title {
+  font-size: 7px !important;
+  letter-spacing: 0.7px !important;
+}
+
+/* Center Net Balance card content without changing typography */
+.nf-horizontal-overview .nf-balance-content {
+  text-align: center !important;
+  align-self: center !important;
+  margin-top: auto !important;
+  margin-bottom: auto !important;
+}
+
+/* Center savings rate and supporting description */
+.nf-horizontal-overview .nf-balance-foot {
+  align-items: center !important;
+  text-align: center !important;
+  width: 100% !important;
+}
+.nf-horizontal-overview .nf-balance-foot span {
+  text-align: center !important;
+}
+
+/* Dedicated transaction activity page */
+.nf-activity-page {
+  padding-bottom: 100px;
+}
+
+.nf-activity-content {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.nf-activity-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.nf-activity-filters label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #aaa5c4;
+  font-size: 12px;
+}
+
+.nf-activity-filters select,
+.nf-activity-filters input {
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  color: #f7f3ff;
+  background: rgba(28, 22, 48, 0.9);
+  border: 1px solid rgba(174, 133, 255, 0.22);
+  border-radius: 12px;
+}
+
+.nf-activity-filters input {
+  grid-column: 1 / -1;
+}
+
+.nf-activity-filters option {
+  background: #211832;
+  color: #fff;
+}
+
+@media (min-width: 700px) {
+  .nf-activity-filters {
+    grid-template-columns: 220px 220px minmax(220px, 1fr);
+    align-items: end;
+  }
+
+  .nf-activity-filters input {
+    grid-column: auto;
+  }
+}
+

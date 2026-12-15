@@ -3,7 +3,7 @@ import { Routes, Route, Navigate } from "react-router-dom";
 
 import Login from "./pages/auth/Login";
 import Signup from "./pages/auth/Signup";
-import DashboardContainer from "./pages/DashboardContainer"; // ✅ Backend Version
+import DashboardContainer from "./pages/DashboardContainer"; // âœ… Backend Version
 import ChartsDashboard from "./pages/ChartsDashboard";
 import PrivateRoute from "./routes/PrivateRoute";
 import ForgotPassword from "./pages/ForgotPassword";
@@ -22,7 +22,15 @@ function App() {
         path="/personal-budget"
         element={
           <PrivateRoute>
-            <DashboardContainer /> {/* ✅ Now using backend version */}
+            <DashboardContainer /> {/* âœ… Now using backend version */}
+          </PrivateRoute>
+        }
+      />
+      <Route
+        path="/recent-transactions"
+        element={
+          <PrivateRoute>
+            <DashboardContainer />
           </PrivateRoute>
         }
       />
@@ -46,3 +54,4 @@ function App() {
 }
 
 export default App;
+

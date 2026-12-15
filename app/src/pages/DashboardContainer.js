@@ -1,17 +1,20 @@
 import { useState, useEffect } from "react";
+import { useLocation } from "react-router-dom";
 import PersonalBudgetDashboard from "./PersonalBudgetDashboard";
 import { useDashboardData } from "../hooks/useDashboardData";
-import AddIncomeModal from "../components/budget/AddIncomeModal";
+import MobileAddIncomeModal from "../components/budget/MobileAddIncomeModal";
 import { addIncome, updateIncome, deleteIncome } from "../services/incomeService";
-import AddExpenseModal from "../components/budget/AddExpenseModal";
+import MobileAddExpenseModal from "../components/budget/MobileAddExpenseModal";
 import { addExpense, updateExpense, deleteExpense } from "../services/expenseService";
 import { getPlanningConfig, savePlanningConfig } from "../services/planningConfigService";
 import useLastSixMonths from "../hooks/useLastSixMonths";
 import { generateMonthlyReport } from "../services/reportService";
 import MobileDashboard from "../components/dashboard/MobileDashboard";
+import RecentTransactionsPage from "../components/dashboard/RecentTransactionsPage";
 
 
 function DashboardContainer() {
+  const location = useLocation();
   const last6Months = useLastSixMonths();
 
   const [selectedYear, setSelectedYear] = useState(last6Months[0].year);
@@ -136,7 +139,25 @@ useEffect(() => {
   return (
     <>
       {isMobile ? (
-  <MobileDashboard
+          location.pathname === "/recent-transactions" ? (
+          <RecentTransactionsPage
+            dashboardData={data}
+            selectedYear={selectedYear}
+            selectedMonth={selectedMonth}
+            setSelectedYear={setSelectedYear}
+            setSelectedMonth={setSelectedMonth}
+            last6Months={last6Months}
+            onAddIncome={(editData) => {
+              setEditingData(editData || null);
+              setShowIncomeModal(true);
+            }}
+            onAddExpense={(editData) => {
+              setEditingData(editData || null);
+              setShowExpenseModal(true);
+            }}
+            onDelete={handleDelete}
+          />
+        ) : (<MobileDashboard
     dashboardData={data}
     monthlyReport={monthlyReport}
     planningConfig={planningConfig}
@@ -162,8 +183,10 @@ useEffect(() => {
       setShowExpenseModal(true);
     }}
     onDelete={handleDelete}
+    refetchDashboard={refetch}
   />
-) : (
+        )
+      ) : (
   <PersonalBudgetDashboard
     dashboardData={data}
     monthlyReport={monthlyReport}
@@ -190,11 +213,12 @@ useEffect(() => {
       setShowExpenseModal(true);
     }}
     onDelete={handleDelete}
+    refetchDashboard={refetch}
   />
 )}
 
       {showIncomeModal && (
-        <AddIncomeModal
+        <MobileAddIncomeModal
           onClose={() => {
             setShowIncomeModal(false);
             setEditingData(null);
@@ -205,7 +229,7 @@ useEffect(() => {
       )}
 
       {showExpenseModal && (
-        <AddExpenseModal
+        <MobileAddExpenseModal
           onClose={() => {
             setShowExpenseModal(false);
             setEditingData(null);
@@ -219,3 +243,6 @@ useEffect(() => {
 }
 
 export default DashboardContainer;
+
+
+

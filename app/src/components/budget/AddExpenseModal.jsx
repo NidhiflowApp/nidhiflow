@@ -3,9 +3,7 @@ import "../../styles/addExpenseModal.css";
 import { expenseMaster } from "../../data/expenseMaster";
 import { getPersons } from "../../services/personService";
 import ManagePersonsModal from "./ManagePersonsModal";
-
-
-
+import PersonPicker from "./PersonPicker";
 /* ===============================
    DEFAULT VALUES (PROTECTED)
 =============================== */
@@ -20,6 +18,8 @@ const DEFAULT_PAYMENT_MODES = [
   "Wallet"
 ];
 export default function AddExpenseModal({ onClose, onSave, editData = null }) {
+  const [paymentModeOpen, setPaymentModeOpen] = useState(false);
+  const [paymentModeDraft, setPaymentModeDraft] = useState("");
   const today = new Date().toISOString().split("T")[0];
   const spentOnRef = useRef(null);
 
@@ -30,8 +30,8 @@ export default function AddExpenseModal({ onClose, onSave, editData = null }) {
 const [form, setForm] = useState({
   date: editData?.date?.split("T")[0] || today,
   spentOn: editData?.description || "",
-  category: editData?.category || "Auto",
-  nature: editData?.nature || "",   // 🔥 ADD THIS
+  category: editData?.category || "Others",
+  nature: editData?.nature || "",   // ÃƒÂ°Ã…Â¸Ã¢â‚¬ÂÃ‚Â¥ ADD THIS
   paidBy: editData?.paidBy || "",
   paymentMode: editData?.paymentMode || "UPI",
   amount: editData?.amount || ""
@@ -40,6 +40,7 @@ const [persons, setPersons] = useState([]);
 const [showManage, setShowManage] = useState(false);
 const [suggestions, setSuggestions] = useState([]);
 const [highlightIndex, setHighlightIndex] = useState(-1);
+const categories = [...new Set(expenseMaster.map(item => item.category))].sort();
 
 
     useEffect(() => {
@@ -81,7 +82,7 @@ const handleSpentOnChange = (value) => {
 
   if (match) {
   update("category", match.category);
-  update("nature", match.nature);   // 🔥 ADD THIS
+  update("nature", match.nature);   // ÃƒÂ°Ã…Â¸Ã¢â‚¬ÂÃ‚Â¥ ADD THIS
 }
 };
 
@@ -131,11 +132,11 @@ const handleKeyDown = (e) => {
   }
 
   onSave({
-  id: editData?.id,
+  id: editData?._id || editData?.id,
   description: form.spentOn,
   amount: Number(form.amount),
   category: form.category,
-nature: form.nature,   // 🔥 ADD THIS
+nature: form.nature,   // ÃƒÂ°Ã…Â¸Ã¢â‚¬ÂÃ‚Â¥ ADD THIS
   paidBy: form.paidBy,
   paymentMode: form.paymentMode,
   date: form.date
@@ -151,128 +152,134 @@ nature: form.nature,   // 🔥 ADD THIS
         className="modal-card add-expense-modal"
         onClick={e => e.stopPropagation()}
       >
-        <h3>{editData ? "Edit Expense" : "Add Expense"}</h3>
-
-        <div className="modal-body">
-          <div className="row two">
-            <div className="field">
-              <label>Date</label>
-              <input
-                type="date"
-                value={form.date}
-                onChange={e => update("date", e.target.value)}
-              />
-            </div>
-
-            <div className="field">
-              <label>Amount (₹)</label>
-              <input
-                type="number"
-                min="1"
-                value={form.amount}
-                onChange={e => update("amount", e.target.value)}
-              />
-            </div>
-          </div>
-
-          <div className="field spent-on-field">
-  <label>Spent On</label>
-
-  <input
-  ref={spentOnRef}
-  type="text"
-  value={form.spentOn}
-  onChange={e => handleSpentOnChange(e.target.value)}
-  onKeyDown={handleKeyDown}
-/>
-
-  {suggestions.length > 0 && (
-  <div className="suggestion-box">
-      
-      {suggestions.map((item, index) => (
-  <div
-    key={index}
-    className={`suggestion-item ${index === highlightIndex ? "active-item" : ""}`}
-          onClick={() => {
-  update("spentOn", item.label);
-  update("category", item.category);
-  update("nature", item.nature);
-  setSuggestions([]);
-  spentOnRef.current.blur();
-}}
-        >
-          {item.label}
-        </div>
-      ))}
-    </div>
-  )}
+        <div className="expense-modal-header">
+  <div className="expense-header-icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none">
+      <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H17a3 3 0 0 1 3 3v15H6.5A2.5 2.5 0 0 1 4 18.5v-13Z" stroke="currentColor" strokeWidth="1.7"/>
+      <path d="M8 8h8M8 12h5M8 16h4" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"/>
+    </svg>
+  </div>
+  <div className="expense-header-copy">
+    <h3>{editData ? "Edit Expense" : "Add Expense"}</h3>
+    <p>Keep your spending organized</p>
+  </div>
+  <button type="button" className="expense-header-close" onClick={onClose} aria-label="Close">
+    <svg viewBox="0 0 24 24" fill="none">
+      <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+    </svg>
+  </button>
 </div>
 
-          <div className="field">
-            <label>Category</label>
-            <input value={form.category} disabled />
-          </div>
-
-          <div className="row two">
+        <div className="modal-body">
+          <div className="row two expense-person-payment-row">
             <div className="field">
-              <label
-  style={{
-    display: "flex",
-    justifyContent: "space-between",
-    alignItems: "center"
-  }}
->
-  Paid By
-  <span
-  style={{
-    cursor: "pointer",
-    fontWeight: "bold",
-    fontSize: "20px",
-    color: "#4ade80"
-  }}
-  onClick={() => setShowManage(true)}
->
-  +
-</span>
-</label>
-              <select
-  value={form.paidBy}
-  onChange={e => update("paidBy", e.target.value)}
->
-  <option value="">Select Person</option>
+  <PersonPicker
+    label="Paid By"
+    value={form.paidBy}
+    persons={persons}
+    onChange={(value) => update("paidBy", value)}
+    onManage={() => setShowManage(true)}
+  />
+</div>
 
-  {persons.map(person => (
-    <option key={person._id} value={person.name}>
-      {person.name}
-    </option>
-  ))}
-</select>
+<div className="field expense-payment-mode-field">
+  <label className="expense-payment-mode-label">Payment Mode</label>
 
-            </div>
-
-<div className="field">
-  <div
-    style={{
-      display: "flex",
-      justifyContent: "space-between",
-      alignItems: "center"
+  <button
+    type="button"
+    className="person-picker-trigger"
+    aria-haspopup="dialog"
+    aria-expanded={paymentModeOpen}
+    onClick={() => {
+      setPaymentModeDraft(form.paymentMode || DEFAULT_PAYMENT_MODES[0]);
+      setPaymentModeOpen(true);
     }}
   >
-    <label>Payment Mode</label>
+    <span>
+      {form.paymentMode || "Select Payment Mode"}
+    </span>
+    <span className="person-picker-chevron">⌄</span>
+  </button>
 
-    
-  </div>
+  {paymentModeOpen && (
+    <div
+      className="person-picker-overlay"
+      onClick={() => setPaymentModeOpen(false)}
+    >
+      <div
+        className="person-picker-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Select Payment Mode"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="person-picker-header">
+          <div>
+            <h3>Select Payment Mode</h3>
+            <p>Choose how this expense was paid</p>
+          </div>
 
-  <select
-    value={form.paymentMode}
-    onChange={e => update("paymentMode", e.target.value)}
-  >
-    {DEFAULT_PAYMENT_MODES.map(mode => (
-      <option key={mode} value={mode}>
-        {mode}
-      </option>
-    ))}
-  </select>
+          <button
+            type="button"
+            className="person-picker-close"
+            aria-label="Close payment mode selector"
+            onClick={() => setPaymentModeOpen(false)}
+          >
+            ×
+          </button>
+        </div>
+
+        <div className="person-picker-options">
+          {DEFAULT_PAYMENT_MODES.map((mode) => {
+            const isSelected = paymentModeDraft === mode;
+
+            return (
+              <button
+                type="button"
+                key={mode}
+                className={`person-picker-option ${
+                  isSelected ? "selected" : ""
+                }`}
+                aria-pressed={isSelected}
+                onClick={() => setPaymentModeDraft(mode)}
+              >
+                <span className="person-picker-avatar">
+                  {mode === "UPI" ? "₹" :
+                   mode === "Cash" ? "C" :
+                   mode === "Credit Card" ? "CC" :
+                   mode === "Debit Card" ? "DC" :
+                   mode === "Net Banking" ? "NB" :
+                   mode === "Bank Transfer" ? "BT" :
+                   mode === "Cheque" ? "CH" : "W"}
+                </span>
+
+                <span className="person-picker-option-name">
+                  {mode}
+                </span>
+
+                <span className="person-picker-radio">
+                  {isSelected ? "✓" : ""}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="person-picker-footer">
+          <button
+            type="button"
+            className="person-picker-done"
+            onClick={() => {
+              update("paymentMode", paymentModeDraft);
+              setPaymentModeOpen(false);
+            }}
+          >
+            Done
+          </button>
+        </div>
+      </div>
+    </div>
+  )}
 </div>
           </div>
         </div>
@@ -304,3 +311,8 @@ nature: form.nature,   // 🔥 ADD THIS
     </div>
   );
 }
+
+
+
+
+

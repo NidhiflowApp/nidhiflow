@@ -1,0 +1,724 @@
+.person-picker-field {
+  min-width: 0;
+}
+
+.person-picker-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.person-picker-manage {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 27px;
+  height: 27px;
+  flex: 0 0 27px;
+  margin-left: 3px;
+  padding: 0;
+  border: 1px solid rgba(177, 117, 255, 0.55);
+  border-radius: 50%;
+  background: linear-gradient(
+    145deg,
+    rgba(117, 54, 211, 0.18),
+    rgba(45, 28, 78, 0.35)
+  );
+  color: #c8a5ff;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1;
+  box-shadow: 0 0 10px rgba(139, 58, 255, 0.08);
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease,
+    box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+.person-picker-manage:active {
+  transform: scale(0.92);
+  background: rgba(139, 58, 255, 0.28);
+  border-color: #bd8cff;
+  box-shadow: 0 0 14px rgba(139, 58, 255, 0.25);
+}
+
+.person-picker-trigger {
+  width: 100%;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 15px;
+  border: 1px solid rgba(167,139,250,.24);
+  border-radius: 13px;
+  background: linear-gradient(135deg,#171629,#111323);
+  color: #f1efff;
+  font: inherit;
+  text-align: left;
+  box-sizing: border-box;
+}
+
+.person-picker-placeholder {
+  color: #85849e;
+}
+
+.person-picker-chevron {
+  color: #a78bfa;
+  font-size: 20px;
+}
+
+.person-picker-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(3,3,12,.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.person-picker-dialog {
+  width: 100%;
+  max-width: 390px;
+  max-height: min(560px, calc(100dvh - 36px));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(167,139,250,.28);
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse at top left,rgba(109,70,190,.18),transparent 55%),
+    linear-gradient(145deg,#19172d,#101220 75%);
+  box-shadow: 0 25px 80px rgba(0,0,0,.55);
+  color: #f4f1ff;
+}
+
+.person-picker-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 17px 19px;
+  border-bottom: 1px solid rgba(255,255,255,.07);
+}
+
+.person-picker-header h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 650;
+}
+
+.person-picker-header p {
+  margin: 5px 0 0;
+  color: #9693b2;
+  font-size: 12px;
+}
+
+.person-picker-close {
+  width: 38px !important;
+  height: 38px !important;
+  min-width: 38px;
+  flex: 0 0 38px;
+  display: grid;
+  place-items: center;
+  align-self: center;
+  margin: 0;
+  padding: 0;
+  line-height: 1;
+  transform: translateY(0);
+  background: rgba(255, 255, 255, 0.045) !important;
+  border: 1px solid rgba(184, 145, 255, 0.18) !important;
+  border-radius: 13px !important;
+  color: #d9c4ff !important;
+  font-size: 23px;
+  cursor: pointer;
+}
+
+.person-picker-options {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 8px;
+}
+
+.person-picker-option {
+  width: 100%;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 11px;
+  border: 1px solid transparent;
+  border-radius: 13px;
+  background: transparent;
+  color: #e8e5f7;
+  text-align: left;
+  font: inherit;
+}
+
+.person-picker-option + .person-picker-option {
+  margin-top: 3px;
+}
+
+.person-picker-option.selected {
+  border-color: rgba(167,139,250,.32);
+  background: linear-gradient(100deg,rgba(124,87,219,.22),rgba(124,87,219,.07));
+}
+
+.person-picker-avatar {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(167,139,250,.25);
+  border-radius: 11px;
+  background: linear-gradient(145deg,#49357c,#25203f);
+  color: #ddd2ff;
+  font-weight: 650;
+}
+
+.person-picker-option-name {
+  flex: 1;
+  font-size: 14px;
+}
+
+.person-picker-radio {
+  width: 23px;
+  height: 23px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #57516f;
+  border-radius: 50%;
+  color: white;
+  font-size: 13px;
+}
+
+.person-picker-option.selected .person-picker-radio {
+  border-color: #a78bfa;
+  background: linear-gradient(145deg,#8b5cf6,#6d45c5);
+}
+
+.person-picker-footer {
+  padding: 10px 13px 13px;
+  border-top: 1px solid rgba(255,255,255,.07);
+}
+
+.person-picker-done {
+  width: 100%;
+  height: 42px;
+  border: 1px solid rgba(167,139,250,.24);
+  border-radius: 12px;
+  background: linear-gradient(135deg,#29233f,#19182b);
+  color: #ddd6fe;
+  font-weight: 600;
+}
+
+@media (max-height: 520px) {
+  .person-picker-dialog {
+    max-height: calc(100dvh - 20px);
+  }
+
+  .person-picker-option {
+    min-height: 43px;
+  }
+
+  .person-picker-avatar {
+    width: 29px;
+    height: 29px;
+    flex-basis: 29px;
+  }
+}
+
+/* ===== NidhiFlow Consolidated Premium Person Picker ===== */
+
+.person-picker-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  box-sizing: border-box;
+  background: rgba(4, 3, 15, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.person-picker-dialog {
+  width: 100%;
+  max-width: 390px;
+  max-height: calc(100dvh - 24px);
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-sizing: border-box;
+  border: 1px solid rgba(177, 117, 255, 0.38);
+  border-radius: 24px;
+  background:
+    radial-gradient(
+      ellipse at top right,
+      rgba(139, 58, 255, 0.13),
+      transparent 45%
+    ),
+    linear-gradient(155deg, #171326, #100d1d 55%, #0b0914);
+  box-shadow:
+    0 0 0 1px rgba(126, 63, 255, 0.1),
+    0 20px 70px rgba(0, 0, 0, 0.6),
+    0 0 30px rgba(135, 58, 255, 0.12);
+  color: #f4f1ff;
+}
+
+.person-picker-header {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 17px 13px;
+  border-bottom: 1px solid rgba(174, 135, 255, 0.14);
+}
+
+.person-picker-header h3 {
+  margin: 0;
+  color: #fff;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.25px;
+}
+
+.person-picker-header p {
+  margin: 4px 0 0;
+  color: #b7a3df;
+  font-size: 11px;
+}
+
+.person-picker-close {
+  width: 38px !important;
+  height: 38px !important;
+  min-width: 38px;
+  flex: 0 0 38px;
+  display: grid;
+  place-items: center;
+  align-self: center;
+  margin: 0;
+  padding: 0;
+  line-height: 1;
+  transform: translateY(0);
+  background: rgba(255, 255, 255, 0.045) !important;
+  border: 1px solid rgba(184, 145, 255, 0.18) !important;
+  border-radius: 13px !important;
+  color: #d9c4ff !important;
+  font-size: 23px;
+  cursor: pointer;
+}
+
+.person-picker-options {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(167, 111, 255, 0.3) transparent;
+  padding: 9px 12px;
+  box-sizing: border-box;
+}
+
+.person-picker-options::-webkit-scrollbar {
+  width: 4px;
+}
+
+.person-picker-options::-webkit-scrollbar-thumb {
+  background: rgba(167, 111, 255, 0.3);
+  border-radius: 8px;
+}
+
+.person-picker-option {
+  width: 100%;
+  min-height: 48px;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 6px 10px;
+  box-sizing: border-box;
+  border: 1px solid rgba(164, 126, 222, 0.13);
+  border-radius: 15px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.025),
+    rgba(112, 68, 173, 0.045)
+  );
+  color: #f1eaff;
+  text-align: left;
+  font: inherit;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.person-picker-option + .person-picker-option {
+  margin-top: 5px;
+}
+
+.person-picker-option:active {
+  transform: scale(0.99);
+}
+
+.person-picker-option.selected {
+  border-color: #a94aff;
+  background: linear-gradient(
+    120deg,
+    rgba(112, 42, 214, 0.28),
+    rgba(183, 52, 255, 0.12)
+  );
+  box-shadow: inset 0 0 14px rgba(148, 55, 255, 0.06);
+}
+
+.person-picker-avatar {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(211, 173, 255, 0.25);
+  border-radius: 12px;
+  background: linear-gradient(145deg, #3930a7, #7826c8);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.person-picker-option-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: #f1eaff;
+  font-size: 13px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.person-picker-radio {
+  width: 21px;
+  height: 21px;
+  flex: 0 0 21px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(190, 164, 226, 0.45);
+  border-radius: 50%;
+  color: #fff;
+  font-size: 12px;
+}
+
+.person-picker-option.selected .person-picker-radio {
+  border-color: transparent;
+  background: linear-gradient(135deg, #873cff, #d13dff);
+  box-shadow: 0 0 10px rgba(180, 65, 255, 0.25);
+}
+
+.person-picker-footer {
+  flex: 0 0 auto;
+  padding: 10px 12px 12px;
+  border-top: 1px solid rgba(174, 135, 255, 0.13);
+  background: rgba(13, 9, 25, 0.96);
+}
+
+.person-picker-done {
+  width: 100%;
+  min-height: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(105deg, #7130e9, #a52cf2 55%, #d02fe0);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow:
+    0 6px 20px rgba(129, 43, 226, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.person-picker-done:active {
+  transform: scale(0.985);
+  filter: brightness(1.08);
+}
+
+@media (max-height: 700px) {
+  .person-picker-dialog {
+    max-height: calc(100dvh - 20px);
+  }
+
+  .person-picker-header {
+    padding: 11px 15px;
+  }
+
+  .person-picker-options {
+    padding: 7px 10px;
+  }
+
+  .person-picker-option {
+    min-height: 43px;
+    padding: 5px 9px;
+  }
+
+  .person-picker-avatar {
+    width: 32px;
+    height: 32px;
+    flex-basis: 32px;
+  }
+
+  .person-picker-footer {
+    padding: 8px 10px;
+  }
+}
+
+@media (max-width: 420px) {
+  .person-picker-dialog {
+    border-radius: 22px;
+  }
+
+  .person-picker-header h3 {
+    font-size: 18px;
+  }
+}
+
+
+/* NidhiFlow Paid By Layout Refinement */
+.person-picker-label {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.person-picker-label > span {
+  white-space: nowrap;
+  line-height: 1.2;
+}
+
+.person-picker-manage {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 27px;
+  height: 27px;
+  flex: 0 0 27px;
+  margin-left: 3px;
+  padding: 0;
+  border: 1px solid rgba(177, 117, 255, 0.55);
+  border-radius: 50%;
+  background: linear-gradient(
+    145deg,
+    rgba(117, 54, 211, 0.18),
+    rgba(45, 28, 78, 0.35)
+  );
+  color: #c8a5ff;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1;
+  box-shadow: 0 0 10px rgba(139, 58, 255, 0.08);
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease,
+    box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+.person-picker-manage:active {
+  transform: scale(0.92);
+  background: rgba(139, 58, 255, 0.28);
+  border-color: #bd8cff;
+  box-shadow: 0 0 14px rgba(139, 58, 255, 0.25);
+}
+
+.person-picker-field {
+  min-width: 0;
+}
+
+.person-picker-trigger {
+  min-width: 0;
+}
+
+
+/* NidhiFlow Equal Field Alignment */
+.add-expense-modal .person-picker-field,
+.add-expense-modal .payment-mode-field {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.add-expense-modal .person-picker-trigger,
+.add-expense-modal .payment-mode-field select,
+.add-expense-modal .payment-mode-field input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.add-expense-modal .person-picker-label,
+.add-expense-modal .payment-mode-field label {
+  min-height: 28px;
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+/* Expense: Paid By and Payment Mode alignment */
+.add-expense-modal .expense-person-payment-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 14px;
+}
+
+.add-expense-modal .expense-person-payment-row > .field {
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+}
+
+.add-expense-modal .expense-person-payment-row .person-picker-label,
+.add-expense-modal .expense-person-payment-row .expense-payment-mode-label {
+  display: flex;
+  align-items: center;
+  min-height: 28px;
+  margin-bottom: 8px;
+  box-sizing: border-box;
+}
+
+.add-expense-modal .expense-person-payment-row .person-picker-label {
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.add-expense-modal .expense-person-payment-row .person-picker-manage {
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+
+.add-expense-modal .expense-person-payment-row .person-picker-trigger,
+.add-expense-modal .expense-person-payment-row select {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  box-sizing: border-box;
+}
+
+@media (max-width: 360px) {
+  .add-expense-modal .expense-person-payment-row {
+    gap: 10px;
+  }
+}
+
+/* NidhiFlow Premium Person Picker Trigger */
+.add-expense-modal .person-picker-trigger,
+.person-picker-field .person-picker-trigger {
+  min-height: 50px;
+  padding: 0 16px;
+  box-sizing: border-box;
+  border: 1px solid rgba(167, 139, 250, 0.32);
+  border-radius: 15px;
+  background: linear-gradient(135deg, #27203d, #111424);
+  color: #f5f1ff;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.035),
+              0 5px 16px rgba(0,0,0,.16);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.add-expense-modal .person-picker-trigger:hover,
+.person-picker-field .person-picker-trigger:hover {
+  border-color: rgba(167, 139, 250, .58);
+  box-shadow: 0 0 0 3px rgba(139,92,246,.07),
+              0 7px 20px rgba(0,0,0,.2);
+}
+
+.add-expense-modal .person-picker-trigger:focus-visible,
+.person-picker-field .person-picker-trigger:focus-visible {
+  outline: 2px solid rgba(167,139,250,.8);
+  outline-offset: 2px;
+}
+
+.person-picker-trigger .person-picker-placeholder {
+  color: #a6a4bc;
+  font-weight: 400;
+}
+
+.person-picker-trigger .person-picker-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 27px;
+  height: 27px;
+  flex: 0 0 27px;
+  border-radius: 9px;
+  color: #b69aff;
+  background: rgba(139,92,246,.11);
+  font-size: 18px;
+  line-height: 1;
+}
+
+/* Premium Person Dropdown - scoped visual override */
+.add-expense-modal .person-picker-trigger {
+  min-height: 50px;
+  height: 50px;
+  padding: 0 12px 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  box-sizing: border-box;
+  border: 1px solid rgba(167, 139, 250, 0.38);
+  border-radius: 15px;
+  background: linear-gradient(135deg, #211b35 0%, #151729 100%);
+  color: #f5f1ff;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.04),
+    0 4px 14px rgba(0,0,0,0.16);
+}
+
+/* Keep Select Person and selected names on one line */
+.add-expense-modal .person-picker-trigger > span:first-child {
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Premium compact chevron */
+.add-expense-modal .person-picker-trigger .person-picker-chevron {
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  background: rgba(139, 92, 246, 0.14);
+  color: #c4a7ff;
+  font-size: 17px;
+  line-height: 1;
+}
+
+/* Subtle interaction */
+.add-expense-modal .person-picker-trigger:hover {
+  border-color: rgba(167, 139, 250, 0.65);
+}
+
+.add-expense-modal .person-picker-trigger:focus-visible {
+  outline: 2px solid rgba(167, 139, 250, 0.75);
+  outline-offset: 2px;
+}
+
+/* NidhiFlow PersonPicker trigger nowrap */
+.person-picker-trigger {
+  white-space: nowrap;
+}
+
+.person-picker-trigger > span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

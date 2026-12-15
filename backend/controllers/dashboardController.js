@@ -1,4 +1,4 @@
-const Income = require("../models/Income");
+﻿const Income = require("../models/Income");
 const Expense = require("../models/Expense");
 
 /* =====================================================
@@ -16,6 +16,9 @@ const getDateRange = (year, month) => {
 exports.getDashboard = async (req, res) => {
   try {
     const userId = req.user._id;
+    console.log("[Dashboard] Authenticated user:", String(userId));
+    console.log("[Dashboard] Query:", req.query);
+    console.log("[Dashboard] Mongo database:", Income.db.name);
     const { year, month } = req.query;
 
     if (!year || !month) {
@@ -96,6 +99,9 @@ exports.getDashboard = async (req, res) => {
 exports.getTopCategories = async (req, res) => {
   try {
     const userId = req.user._id;
+    console.log("[Dashboard] Authenticated user:", String(userId));
+    console.log("[Dashboard] Query:", req.query);
+    console.log("[Dashboard] Mongo database:", Income.db.name);
     const { year, month } = req.query;
     const { startDate, endDate } = getDateRange(year, month);
 
@@ -129,6 +135,9 @@ expenses.forEach(e => {
 exports.getPaidBy = async (req, res) => {
   try {
     const userId = req.user._id;
+    console.log("[Dashboard] Authenticated user:", String(userId));
+    console.log("[Dashboard] Query:", req.query);
+    console.log("[Dashboard] Mongo database:", Income.db.name);
     const { year, month } = req.query;
     const { startDate, endDate } = getDateRange(year, month);
 
@@ -161,6 +170,9 @@ exports.getPaidBy = async (req, res) => {
 exports.getCategorySplit = async (req, res) => {
   try {
     const userId = req.user._id;
+    console.log("[Dashboard] Authenticated user:", String(userId));
+    console.log("[Dashboard] Query:", req.query);
+    console.log("[Dashboard] Mongo database:", Income.db.name);
     const { year, month } = req.query;
     const { startDate, endDate } = getDateRange(year, month);
 
@@ -168,7 +180,7 @@ exports.getCategorySplit = async (req, res) => {
       user: userId,
       date: { $gte: startDate, $lte: endDate },
     });
-console.log("CATEGORY SPLIT DATA 👉", expenses);
+console.log("CATEGORY SPLIT DATA ðŸ‘‰", expenses);
     const total = expenses.reduce((s, e) => s + e.amount, 0);
 
  const map = {};
@@ -231,6 +243,9 @@ exports.getBudgetVsActual = async (req, res) => {
 exports.getInvestments = async (req, res) => {
   try {
     const userId = req.user._id;
+    console.log("[Dashboard] Authenticated user:", String(userId));
+    console.log("[Dashboard] Query:", req.query);
+    console.log("[Dashboard] Mongo database:", Income.db.name);
     const { year, month } = req.query;
     const { startDate, endDate } = getDateRange(year, month);
 
@@ -254,3 +269,4 @@ exports.getInvestments = async (req, res) => {
     res.status(500).json({ message: error.message });
   }
 };
+
