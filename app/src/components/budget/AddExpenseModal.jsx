@@ -171,7 +171,95 @@ nature: form.nature,   // ÃƒÂ°Ã…Â¸Ã¢â‚¬ÂÃ‚Â¥ ADD THIS
 </div>
 
         <div className="modal-body">
-          <div className="row two expense-person-payment-row">
+                    <div className="row two">
+            <div className="field">
+              <label htmlFor="expense-date">Date</label>
+              <div className="expense-date-control">
+                <input
+                  id="expense-date"
+                  type="date"
+                  value={form.date}
+                  onChange={(e) => update("date", e.target.value)}
+                />
+              </div>
+            </div>
+
+            <div className="field">
+              <label htmlFor="expense-amount">Amount (₹)</label>
+              <input
+                id="expense-amount"
+                type="number"
+                min="0"
+                step="0.01"
+                placeholder="Enter amount"
+                value={form.amount}
+                onChange={(e) => update("amount", e.target.value)}
+              />
+            </div>
+          </div>
+
+          <div className="field spent-on-field">
+            <label htmlFor="expense-spent-on">Spent On</label>
+            <input
+              ref={spentOnRef}
+              id="expense-spent-on"
+              type="text"
+              placeholder="What did you spend on?"
+              value={form.spentOn}
+              autoComplete="off"
+              onChange={(e) => handleSpentOnChange(e.target.value)}
+              onKeyDown={handleKeyDown}
+            />
+
+            {suggestions.length > 0 && (
+              <div className="suggestion-box">
+                {suggestions.map((item, index) => (
+                  <div
+                    key={`${item.label}-${index}`}
+                    className={`suggestion-item ${
+                      highlightIndex === index ? "active-item" : ""
+                    }`}
+                    onMouseDown={(e) => {
+                      e.preventDefault();
+                      update("spentOn", item.label);
+                      update("category", item.category);
+                      update("nature", item.nature);
+                      setSuggestions([]);
+                      setHighlightIndex(-1);
+                    }}
+                  >
+                    {item.label}
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <div className="row two">
+            <div className="field">
+              <label htmlFor="expense-category">Expense Category</label>
+              <input
+                id="expense-category"
+                type="text"
+                value={form.category}
+                readOnly
+                aria-readonly="true"
+              />
+            </div>
+
+            <div className="field">
+              <label htmlFor="expense-nature">Expense Type</label>
+              <input
+                id="expense-nature"
+                type="text"
+                value={form.nature}
+                readOnly
+                aria-readonly="true"
+                placeholder="Auto-filled from Spent On"
+              />
+            </div>
+          </div>
+<div className="row two expense-person-payment-row">
             <div className="field">
   <PersonPicker
     label="Paid By"
